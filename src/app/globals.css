@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
+/*
+  Flowerist — premium flower boutique theme.
+  To tweak the palette, edit the HSL/HEX values below.
+*/
+@theme {
+  /* Core palette */
+  --color-ivory: #fbf7f1;
+  --color-cream: #f4ece1;
+  --color-blush: #f7dde0;
+  --color-blush-soft: #fcecee;
+  --color-rose: #c46b7f;
+  --color-rose-deep: #a4566a;
+  --color-sage: #9aae9c;
+  --color-sage-soft: #e4ece2;
+  --color-plum: #3a2630;
+  --color-plum-soft: #5d4350;
+  --color-charcoal: #2a2329;
+
+  /* Semantic tokens */
+  --color-background: var(--color-ivory);
+  --color-foreground: #3b2b32;
+  --color-muted: #8a7780;
+  --color-border: #ece0d8;
+  --color-ring: var(--color-rose);
+
+  /* Fonts (wired in layout.tsx) */
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2.25rem;
+
+  /* Shadows */
+  --shadow-soft: 0 18px 40px -24px rgba(58, 38, 48, 0.35);
+  --shadow-card: 0 28px 60px -32px rgba(58, 38, 48, 0.45);
+
+  /* Motion easing */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lenis controls smoothing in JS; disable native to avoid double scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-rose);
+  color: #fff;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* Decorative utilities */
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Animated gradient blobs sit behind sections for depth */
+.bloom-grid {
+  background-image: radial-gradient(
+      circle at 20% 20%,
+      rgba(247, 221, 224, 0.55),
+      transparent 45%
+    ),
+    radial-gradient(circle at 85% 30%, rgba(154, 174, 156, 0.28), transparent 50%);
+}
+
+/* Initial hidden state for GSAP-reveal elements (prevents FOUC, restored if JS off) */
+[data-reveal] {
+  opacity: 0;
+}
+.no-anim [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
